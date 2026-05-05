@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <link href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;rect width='100' height='100' rx='16' fill='%23E50914'/&gt;&lt;text y='.9em' font-size='68' font-family='Arial Black' font-weight='900' fill='white' x='4'&gt;M&lt;/text&gt;&lt;/svg&gt;" rel="icon" type="image/svg+xml"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <meta content="#E50914" name="theme-color"/>
+  <!-- PWA -->
+  <meta content="yes" name="mobile-web-app-capable"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+  <meta content="Net Stream Movies" name="apple-mobile-web-app-title"/>
+  <!-- Smart TV support -->
+  <meta content="#E50914" name="msapplication-TileColor"/>
+  <meta content="no" name="msapplication-tap-highlight"/>
+  <link href="/manifest.json" rel="manifest"/>
+  <!-- SEO & Social Sharing -->
+  <meta content="A premium, ad-free movie streaming experience featuring the latest releases, trending hits, and curated collections in a sleek, cinematic dark-themed interface." name="description"/>
+  <meta content="Netflex Movies (Copy)" property="og:title"/>
+  <meta content="A premium, ad-free movie streaming experience featuring the latest releases, trending hits, and curated collections in a sleek, cinematic dark-themed interface." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://media.base44.com/images/public/69ea8a99f8692d6e4f88fad9/8b1ad4faa_Gemini_Generated_Image_4x3dgk4x3dgk4x3d.jpg/v1/fill/w_1200,h_630/8b1ad4faa_Gemini_Generated_Image_4x3dgk4x3dgk4x3d.jpg" property="og:image"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Netflex Movies (Copy)" name="twitter:title"/>
+  <meta content="A premium, ad-free movie streaming experience featuring the latest releases, trending hits, and curated collections in a sleek, cinematic dark-themed interface." name="twitter:description"/>
+  <meta content="https://media.base44.com/images/public/69ea8a99f8692d6e4f88fad9/8b1ad4faa_Gemini_Generated_Image_4x3dgk4x3dgk4x3d.jpg/v1/fill/w_1200,h_630/8b1ad4faa_Gemini_Generated_Image_4x3dgk4x3dgk4x3d.jpg" name="twitter:image"/>
+  <title>
+   Netflex Movies (Copy)
+  </title>
+  <!-- PWA Install Prompt Script -->
+  <script>
+   // Capture the install prompt early (must happen before any framework loads)
+      let deferredPrompt;
+      window.__pwaInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        window.__pwaInstallPrompt = e;
+        window.dispatchEvent(new CustomEvent('pwaInstallReady'));
+      });
+      window.addEventListener('appinstalled', () => {
+        window.__pwaInstallPrompt = null;
+        window.dispatchEvent(new CustomEvent('pwaInstalled'));
+      });
+      // Register service worker for PWA support
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+  </script>
+  <!-- Hide ALL base44 platform UI overlays everywhere including login page -->
+  <style>
+   /* Hide every Base44 branding / edit widget */
+      [data-base44-widget],
+      [class*="base44-"],
+      iframe[src*="base44"],
+      button[title="Chat to Edit"],
+      button[title="Edit with Base44"],
+      button[title*="Base44"],
+      button[title*="base44"],
+      button[title*="Edit"],
+      .chat-to-edit-button,
+      div[style*="Chat to Edit"],
+      [data-testid="edit-button"],
+      [aria-label*="base44"],
+      [aria-label*="Base44"],
+      [aria-label*="Edit with"],
+      div[class*="edit-button"],
+      a[href*="base44.com"],
+      a[href*="base44.app"],
+      div[id*="base44"],
+      [class*="EditButton"],
+      [class*="edit-with"],
+      /* login-page badge / overlay outside #root */
+      body > div:not(#root),
+      body > button,
+      body > a[href*="base44"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+        position: absolute !important;
+        left: -9999px !important;
+      }
+      /* Ensure login iframe / platform page is also clean */
+      iframe { border: none !important; }
+  </style>
+  <script>
+   // Continuously remove ANY Base44 UI injected into the DOM (including on login page)
+      function removeBase44UI() {
+        const selectors = [
+          '[data-base44-widget]',
+          'button[title*="Edit"]',
+          'button[title*="Base44"]',
+          'button[title*="base44"]',
+          '[class*="base44-widget"]',
+          '[class*="EditButton"]',
+          'a[href*="base44.com"]',
+          'a[href*="base44.app"]',
+        ];
+        document.querySelectorAll(selectors.join(',')).forEach(el => {
+          try { el.remove(); } catch(e) {}
+        });
+        // Remove fixed/absolute overlays injected outside #root
+        document.querySelectorAll('body > *:not(#root):not(script):not(style):not(noscript)').forEach(el => {
+          try {
+            const text = (el.innerText || el.textContent || '');
+            if (
+              text.includes('Base44') ||
+              text.includes('base44') ||
+              text.includes('Edit with') ||
+              text.includes('Chat to Edit') ||
+              text.includes('Copy') ||
+              el.tagName === 'BUTTON' ||
+              (el.tagName === 'A' && (el.href || '').includes('base44'))
+            ) {
+              el.remove();
+            }
+          } catch(e) {}
+        });
+        // Also target any iframe login page injected elements
+        document.querySelectorAll('iframe').forEach(iframe => {
+          try {
+            iframe.contentDocument?.querySelectorAll('button, a, [class*="copy"]').forEach(el => {
+              const t = el.innerText || el.textContent || '';
+              if (t.toLowerCase().includes('copy') || t.includes('Base44')) el.style.display = 'none';
+            });
+          } catch(_) {}
+        });
+      }
+      const _b44Observer = new MutationObserver(removeBase44UI);
+      document.addEventListener('DOMContentLoaded', () => {
+        removeBase44UI();
+        _b44Observer.observe(document.body, { childList: true, subtree: true, attributes: true });
+      });
+      window.addEventListener('load', removeBase44UI);
+      setInterval(removeBase44UI, 500);
+  </script>
+  <script crossorigin="" src="/assets/index-Bz8kWvGE.js" type="module">
+  </script>
+  <link crossorigin="" href="/assets/index-gd27YtW0.css" rel="stylesheet"/>
+  <script type="module">
+   if (window.self === window.top) {
+  let lastPath = "";
+  function getPageNameFromPath(path) {
+    const segments = path.split("/").filter(Boolean);
+    return segments[0] || null;
+  }
+  function trackPageView() {
+    const path = window.location.pathname;
+    if (path === lastPath) return;
+    lastPath = path;
+    const pageName = getPageNameFromPath(path) || "home";
+    const appId = "69f89ac8cdc9c37bf353d101";
+    if (!appId) return;
+    fetch(`/app-logs/${appId}/log-user-in-app/${pageName}`, {
+      method: "POST",
+    }).catch(() => {});
+  }
+  const originalPushState = history.pushState.bind(history);
+  history.pushState = function (...args) {
+    originalPushState(...args);
+    trackPageView();
+  };
+  const originalReplaceState = history.replaceState.bind(history);
+  history.replaceState = function (...args) {
+    originalReplaceState(...args);
+    trackPageView();
+  };
+  window.addEventListener("popstate", trackPageView);
+  trackPageView();
+}
+  </script>
+  <meta content="https://netflex-movies-0966728164-f353d101.base44.app?is_new_user=true" property="og:url"/>
+  <meta content="Netflex Movies (Copy)" property="og:site_name"/>
+  <meta content="https://netflex-movies-0966728164-f353d101.base44.app?is_new_user=true" name="twitter:url"/>
+  <meta content="noindex, nofollow" name="robots"/>
+ </head>
+ <body>
+  <div id="root">
+  </div>
+ </body>
+</html>
